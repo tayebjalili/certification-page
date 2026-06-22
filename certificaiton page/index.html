@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certifications — Tayeb Jalili</title>
+    <style>
+        /* ---------- RESET ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f9;
+            padding: 50px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        /* ---------- HEADER ---------- */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #0b1a33;
+            letter-spacing: -1px;
+        }
+
+        .header h1 span {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: #4b5b6e;
+            font-size: 1.15rem;
+            margin-top: 6px;
+            font-weight: 400;
+        }
+
+        .header .badge {
+            display: inline-block;
+            margin-top: 14px;
+            background: #e6edf6;
+            padding: 6px 22px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #1e3a6b;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        /* ---------- GRID ---------- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        /* ---------- CARD ---------- */
+        .cert-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 20px 20px 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e9eef3;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(37, 99, 235, 0.10);
+            border-color: #bdd3eb;
+        }
+
+        /* Top accent bar */
+        .cert-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed, #f472b6);
+            border-radius: 20px 20px 0 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cert-card:hover::after {
+            opacity: 1;
+        }
+
+        .cert-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid #e9eef3;
+            background: #f8faff;
+            transition: filter 0.3s ease;
+        }
+
+        .cert-card img:hover {
+            filter: brightness(0.97);
+        }
+
+        .cert-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0b1a33;
+            margin-top: 16px;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .cert-card .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #eef3f8;
+            font-size: 0.85rem;
+        }
+
+        .cert-card .meta .issuer {
+            color: #4b5b6e;
+            font-weight: 500;
+        }
+
+        .cert-card .meta .issuer strong {
+            color: #0b1a33;
+            font-weight: 600;
+        }
+
+        .cert-card .meta .year {
+            background: #eef3f8;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e3a6b;
+        }
+
+        .cert-card .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 10px 20px;
+            background: #f0f6fe;
+            color: #2563eb;
+            border: 1px solid #dbe7f5;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            width: fit-content;
+        }
+
+        .cert-card .link-btn:hover {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+            transform: scale(1.02);
+        }
+
+        .cert-card .link-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.3s ease;
+        }
+
+        .cert-card .link-btn:hover svg {
+            transform: translateX(2px) translateY(-2px);
+        }
+
+        .cert-card .link-btn.no-link {
+            background: #f5f6f8;
+            color: #8a9aa8;
+            border-color: #e9eef3;
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        .cert-card .link-btn.no-link:hover {
+            background: #f5f6f8;
+            color: #8a9aa8;
+            border-color: #e9eef3;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .cert-card .link-btn.no-link:hover svg {
+            transform: none;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 640px) {
+            body {
+                padding: 30px 16px;
+            }
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .cert-card img {
+                height: 170px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1>📜 <span>My Certifications</span></h1>
+            <p>Tayeb Jalili — Software Engineer</p>
+            <span class="badge">✦ 7 Certifications</span>
+        </div>
+
+        <!-- GRID -->
+        <div class="grid">
+
+            <!-- 1. Software Architecture -->
+            <div class="cert-card">
+                <img src="pics/softwarearchitecture.jpg" alt="Master in Software Architecture" />
+                <h3>Master in Software Architecture, Engineering & Development</h3>
+                <div class="meta">
+                    <span class="issuer"><strong>Udemy</strong></span>
+                    <span class="year">2026</span>
+                </div>
+                <a class="link-btn" href="https://www.udemy.com/certificate/UC-aa6ccfe1-0366-4da2-aeb8-fb2ac7d4e003/" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Verify Credential
+                </a>
+            </div>
+
+            <!-- 2. Laravel 12 -->
+            <div class="cert-card">
+                <img src="pics/laravel.jpg" alt="Laravel 12 Tutorial" />
+                <h3>Laravel 12 Tutorial: Beginners to Advanced</h3>
+                <div class="meta">
+                    <span class="issuer"><strong>Udemy</strong></span>
+                    <span class="year">2025</span>
+                </div>
+                <a class="link-btn" href="https://www.udemy.com/certificate/UC-af590e3b-fc6c-4af4-ba55-71a4e593c047/" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Verify Credential
+                </a>
+            </div>
+
+            <!-- 3. Ethical Hacking -->
+            <div class="cert-card">
+                <img src="pics/ethical hacking.jpg" alt="Ethical Hacking" />
+                <h3>Certified in Ethical Hacking &amp; Penetration Testing</h3>
+                <div class="meta">
+                    <span class="issuer"><strong>Udemy</strong></span>
+                    <span class="year">2025</span>
+                </div>
+                <a class="link-btn" href="https://www.udemy.com/certificate/UC-a5a061a8-3799-43b9-a9a6-205288f44dfd/" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Verify Credential
+                </a>
+            </div>
+
+            <!-- 4. SQL with MySQL -->
+            <div class="cert-card">
+                <img src="pics/sql.jpg" alt="SQL with MySQL" />
+                <h3>SQL with MySQL</h3>
+                <div class="meta">
+                    <span class="issuer"><strong>Udemy</strong></span>
+                    <span class="year">2025</span>
+                </div>
+                <a class="link-btn" href="https://www.udemy.com/certificate/UC-af6a64ce-57c4-42d7-8114-b89d73193be7/" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Verify Credential
+                </a>
+            </div>
+
+            <!-- 5. Python 2000 -->
+            <div class="cert-card">
+                <img src="pics/python.jpg" alt="Python 2000" />
+                <h3>Python 2000: Beyond the Basics</h3>
+                <div class="meta">
+                    <span class="issuer"><strong>Udemy</strong></span>
+                    <span class="year">2025</span>
+                </div>
+                <a class="link-btn" href="https://www.udemy.com/certificate/UC-85ba4b01-2fa0-4e98-add1-91fda50acc09/" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Verify Credential
+                </a>
+            </div>
+
+            <!-- 6. Frontend Developer (Scrimba) -->
+            <div class="cert-card">
+                <img src="pics/frontend.png" alt="Frontend Developer" />
+                <h3>Frontend Developer Career Path</h3>
+                <div class="meta">
+                    <span class="issuer"><strong>Scrimba</strong></span>
+                    <span class="year">2023</span>
+                </div>
+                <a class="link-btn" href="https://v1.scrimba.com/certificate/uMayqrfG/gfrontend" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Verify Credential
+                </a>
+            </div>
+
+            <!-- 7. Software Engineer Internship (No Link) -->
+            <div class="cert-card">
+                <img src="pics/internship.jpg" alt="Software Engineer Internship" />
+                <h3>Software Engineer Internship</h3>
+                <div class="meta">
+                    <span class="issuer"><strong>IT Center, Kabul University</strong></span>
+                    <span class="year">2025</span>
+                </div>
+                <span class="link-btn no-link">
+                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    No Online Credential
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
